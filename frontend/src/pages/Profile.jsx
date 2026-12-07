@@ -24,8 +24,8 @@ const Profile = () => {
         } else {
           // Token obsolete or 401: clear and bounce
           if (res.status === 401) {
-             logout();
-             navigate('/login');
+            logout();
+            navigate('/login');
           }
           setOrders([]);
         }
@@ -36,6 +36,7 @@ const Profile = () => {
       }
     };
     fetchMyOrders();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user, navigate]);
 
   const handleLogout = () => {
