@@ -8,6 +8,8 @@ const upload = multer({ dest: 'uploads/' });
 const router = express.Router();
 
 router.route('/').get(getProducts).post(protect, admin, upload.single('image'), createProduct);
+
+router.get('/recommendations', protect, getRecommendations);
 router.route('/:id').get(getProductById).put(protect, admin, upload.single('image'), updateProduct).delete(protect, admin, deleteProduct);
 
 module.exports = router;
